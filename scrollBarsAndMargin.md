@@ -2,7 +2,10 @@
 - This is documented in PR's somewhere, and in code comments. Looking...
   - Caution: There are least two different page layouts to consider.
 
-## core-client-workspace `ConfigureWorkspace.jsx`
+## Here are two different cases well documented in code comments
+The needs documented in core-client-workspace `ConfigureWorkspace.jsx` differ from the needs documented in core-client-content `DataGridComponent.jsx`. Here is restatement of each:
+
+### core-client-workspace `ConfigureWorkspace.jsx`
 [L262-L295](https://github.com/pankosmia/core-client-workspace/blob/dev/src/pages/ConfigureWorkspace/ConfigureWorkspace.jsx#L262-L295)
 ```
   /**
@@ -41,7 +44,7 @@
   }, [handleWindowResize]);
 ```
 
-## core-client-content `DataGridComponent.jsx`
+### core-client-content `DataGridComponent.jsx`
 [L65-95](https://github.com/pankosmia/core-client-content/blob/dev/src/components/DataGridComponent.jsx#L65-L95)
 ```
   /**
