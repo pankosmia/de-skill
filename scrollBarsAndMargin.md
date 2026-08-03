@@ -44,6 +44,21 @@ The needs documented in core-client-workspace `ConfigureWorkspace.jsx` differ fr
   }, [handleWindowResize]);
 ```
 
+Here is where this is implemented:
+
+[L337-L454](https://github.com/pankosmia/core-client-workspace/blob/dev/src/pages/ConfigureWorkspace/ConfigureWorkspace.jsx#L447-L454)
+
+```
+              <Box
+                sx={{
+                  height: `${maxWindowHeight}px`,
+                  display: "flex",
+                  flexDirection: "column",
+                  width: "100%",
+                }}
+              >
+```
+
 ### core-client-content `DataGridComponent.jsx`
 [L65-95](https://github.com/pankosmia/core-client-content/blob/dev/src/components/DataGridComponent.jsx#L65-L95)
 ```
@@ -78,4 +93,19 @@ The needs documented in core-client-workspace `ConfigureWorkspace.jsx` differ fr
       window.removeEventListener("resize", handleWindowResize);
     };
   }, [handleWindowResize]);
+```
+
+And here is where this is implement, with other settings related to scrollbars including width, overflow, and position:
+
+[L3860-L393](https://github.com/pankosmia/core-client-content/blob/dev/src/components/DataGridComponent.jsx#L386-L393)
+
+```
+      <Box
+        sx={{
+          height: `${maxWindowHeight}px`,
+          width: "100%",
+          overflow: "auto",
+          position: "relative",
+        }}
+      >
 ```
