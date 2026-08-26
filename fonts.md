@@ -27,7 +27,7 @@ Font-Feature-Settings are already de-skilled with the exception of one place. Th
 #### Exception
 An exception to de-skilled font-feature-settings is in the Font Settings typeable text areas in that they currently apply selection changes directly via inline css to avert race conditions:
 - [BlendedFontBaseSelection.jsx](https://github.com/pankosmia/core-client-settings/blob/dev/src/components/BlendedFontBaseSelection.jsx)
-- [BlendedFontArabicUrduSelection.jsx](https://github.com/pankosmia/core-client-settings/blob/dev/src/components/)BlendedFontArabicUrduSelection.jsx
+- [BlendedFontArabicUrduSelection.jsx](https://github.com/pankosmia/core-client-settings/blob/dev/src/components/)
 - [BlendedFontMyanmarSelection.jsx](https://github.com/pankosmia/core-client-settings/blob/dev/src/components/BlendedFontMyanmarSelection.jsx)
 
 ## Font Application
