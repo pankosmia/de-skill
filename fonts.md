@@ -14,7 +14,7 @@
       - 4.1.2. the `/Pankosmia-AwamiNastaliq(.*)Pankosmia-NotoNastaliqUrdu/gi` order
       - 4.1.3. pulling each font's substring from the "font_set" to identify which fonts are set
       - 4.1.4. setting fonts by sending the full font class string consistent with our current set of class names
-      - 4.1.5. sets backstop with: baseFontName.toString().includes("Pankosmia-Gentium") ? baseFontName : `${baseFontName}, 'Pankosmia-Gentium'`;
+      - 4.1.5. sets backstop with: `baseFontName.toString().includes("Pankosmia-Gentium") ? baseFontName : ``${baseFontName}, 'Pankosmia-Gentium'``;`
 
 
 ### More on 4.1.1. above:
