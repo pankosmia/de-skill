@@ -1,10 +1,10 @@
 # Fonts
 
 ## Requirements:
-1. Never put a font without unicode-ranges set in front of any without unicode-ranges set.
+1. Never put a font without unicode-ranges set in front of any with unicode-ranges set.
     - "Base Fonts" do not have unicode-ranges set
 2. Add Gentium as the last font except when Gentium Book is the Base Font (to cover any unicode-range holes in other Base Fonts)
-    - Gentium is a silent secondary Base Font except when Gentium or Gentium Book are the Base Font.
+    - Gentium is a silent secondary Base Font except when Gentium or Gentium Book are the Base Font. See 4.1.5.
 3. If we ever overlap unicode-ranges set in one font with those set in another, then the order among those will also matter.
     - We presently do not have overlap between unicode-ranges set.
 4. Multiple places in code examine the classname string, expecting at least part of the string to remain as is now.
