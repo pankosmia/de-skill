@@ -1,13 +1,28 @@
 # Fonts
 
 ## Requirements:
-- Script-specific fonts are setup with unicode ranges.
-- As long as we maintain no overlap between unicode range, the order of unicode ranged fonts do not matter as long as they preceed those without specified unicode ranges ("Base" fonts).
-- When Graphite is not present, replace Awami Nastaliq with Noto Nastaliq Urdu.
-  - Following is how we are determining whether or not Graphite is active. This also catching cases when it is supported but is inactive (turned off):
+1. Never put a font without unicode-ranges set in front of any without unicode-ranges set.
+    - "Base Fonts" do not have unicode-ranges set
+2. Add Gentium as the last font except when Gentium Book is the Base Font (to cover any unicode-range holes in other Base Fonts)
+    - Gentium is a silent secondary Base Font except when Gentium or Gentium Book are the Base Font.
+3. If we ever overlap unicode-ranges set in one font with those set in another, then the order among those will also matter.
+    - We presently do not have overlap between unicode-ranges set.
+4. Multiple places in code examine the classname string, expecting at least part of the string to remain as is now.
+    - 4.1. Components that use `adjSelectedFontClass` use `/Pankosmia-AwamiNastaliq(.*)Pankosmia-NotoNastaliqUrdu/gi` when isGraphite is false
+      - 4.1.1. When Graphite is not present we replace any set Awami Nastaliq font with Noto Nastaliq Urdu. The RCL method is also using GraphiteTest.jsx but IDK whether it analyzes `adjSelectedFontClass` handling fonts another way. I'd see it helpful to have that written up.
+    - Font Settings relies on:
+      - 4.1.2. the `/Pankosmia-AwamiNastaliq(.*)Pankosmia-NotoNastaliqUrdu/gi` order
+      - 4.1.3. pulling each font's substring from the "font_set" to identify which fonts are set
+      - 4.1.4. setting fonts by sending the full font class string consistent with our current set of class names
+      - 4.1.5. sets backstop with: baseFontName.toString().includes("Pankosmia-Gentium") ? baseFontName : `${baseFontName}, 'Pankosmia-Gentium'`;
+
+
+### More on 4.1.1. above:
+- Following is how we are determining whether or not Graphite is active. This also catching cases when it is supported but is inactive (turned off):
     - [GraphiteTest.jsx](https://github.com/pankosmia/core-client-workspace/blob/main/src/pages/Workspace/GraphiteTest.jsx) -- `const isGraphite = GraphiteTest();`
 - Never display Awami Nastaliq without Graphite. Doing so renders content that does not form words.
   - This also includes Awami Nastaliq Medium, Awami Nastliq Semi Bold, and Awami Nastaliq Extra Bold.
+
 
 ## Current Solution
 We've been handling this by using `adjSelectedFontClass`, which uses `isGraphite` from above.
